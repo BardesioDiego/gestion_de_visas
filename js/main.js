@@ -119,3 +119,76 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+      const modal = document.getElementById("visaModal");
+      const modalImg = document.getElementById("visaModalImg");
+      const modalTitle = document.getElementById("visaModalTitle");
+      if (!modal || !modalImg || !modalTitle) return;
+
+      const mobileQuery = window.matchMedia("(max-width: 767.98px)");
+
+      let activeItem = null;
+      let lastFocusedElement = null;
+
+      function getImageForViewport(item) {
+        const desktopSrc = item.dataset.modalDesktop;
+        const mobileSrc = item.dataset.modalMobile;
+        return mobileQuery.matches ? (mobileSrc || desktopSrc) : (desktopSrc || mobileSrc);
+      }
+
+      function updateModalImage() {
+        if (!activeItem || !modal.classList.contains("is-open")) return;
+        const country = activeItem.dataset.country || "Visa";
+        const src = getImageForViewport(activeItem);
+
+        if (!src) return;
+        modalImg.src = src;
+        modalImg.alt = `Información de visa para ${country}`;
+        modalTitle.textContent = `Visa - ${country}`;
+      }
+
+      function openModal(item) {
+        activeItem = item;
+        lastFocusedElement = document.activeElement;
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        updateModalImage();
+        modal.querySelector(".visa-modal__close")?.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        modalImg.src = "";
+        activeItem = null;
+
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
+        }
+      }
+
+      document.querySelectorAll(".flag-item").forEach((item) => {
+        item.addEventListener("click", () => openModal(item));
+        item.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(item);
+          }
+        });
+      });
+
+      modal.querySelectorAll("[data-close-modal]").forEach((el) => {
+        el.addEventListener("click", closeModal);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+      mobileQuery.addEventListener("change", updateModalImage);
+    });
