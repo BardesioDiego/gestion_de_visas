@@ -1272,3 +1272,38 @@ a { text-decoration: none; }
   border-radius: 50%; /* Lo hace perfectamente redondo */
   display: inline-block;
 }
+
+.flag-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: min-content; /* Clave: obliga al contenedor a medir exactamente lo mismo que la imagen */
+  cursor: pointer;
+}
+
+.flag-img {
+  display: block;
+  /* Mantené el width/height que ya tengas definido para tu bandera */
+}
+
+.flag-name {
+  margin-top: 6px;
+  font-size: 0.75rem; /* Tamaño chico (12px aprox.) */
+  line-height: 1.15;
+  text-align: center;
+  color: #6c757d; /* Gris discreto, cambialo si tu fondo es oscuro (ej: rgba(255,255,255,0.75)) */
+  width: 100%;
+  word-wrap: break-word; /* Si el nombre es largo, baja a una segunda línea en vez de estirarse */
+}
+
+/* Cambia el color del texto al hacer hover o focus en la tarjeta */
+.flag-item:hover .flag-name,
+.flag-item:focus-visible .flag-name {
+  color: #e4b642; /* Podés usar el dorado de tu título u otro color */
+}
+
+/* Opcional: leve realce en la bandera al pasar el mouse */
+.flag-item:hover .flag-img,
+.flag-item:focus-visible .flag-img {
+  transform: scale(1.04);
+}
