@@ -1256,3 +1256,19 @@ a { text-decoration: none; }
         max-height: calc(90vh - 1rem);
       }
     }
+
+    .titulo-punto {
+  color: #e4b642;
+  display: flex;
+  align-items: center; /* Alinea verticalmente el punto con el texto */
+  gap: 8px; /* Espacio entre el punto y la palabra "Sobre" */
+}
+
+.titulo-punto::before {
+  content: "";
+  width: 8px; /* Ancho del punto */
+  height: 8px; /* Alto del punto */
+  background-color: #e4b642; /* Mismo color, o puedes poner otro */
+  border-radius: 50%; /* Lo hace perfectamente redondo */
+  display: inline-block;
+}
